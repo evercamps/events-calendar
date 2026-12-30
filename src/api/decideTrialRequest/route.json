@@ -1,0 +1,5 @@
+{
+  "methods": ["POST"],
+  "path": "/event-calendar/trial-requests/:uuid/decision",
+  "access": "private"
+}

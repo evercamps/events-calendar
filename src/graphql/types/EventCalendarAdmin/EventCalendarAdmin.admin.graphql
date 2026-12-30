@@ -1,0 +1,76 @@
+type CalendarEventAdminDate {
+  date: String!
+  kind: String!
+  startTime: String
+  endTime: String
+  groups: [CalendarEventLabel!]!
+}
+
+"""
+An event as the organiser edits it, drafts included
+"""
+type CalendarEventAdmin {
+  uuid: String!
+  title: String!
+  urlKey: String!
+  type: CalendarEventLabel!
+  groups: [CalendarEventLabel!]!
+  dates: [CalendarEventAdminDate!]!
+  location: String!
+  description: JSON
+  image: String
+  linkUrl: String
+  linkText: String
+  metaTitle: String
+  metaDescription: String
+  acceptsTrials: Boolean!
+  published: Boolean!
+  "Storefront address"
+  url: String!
+  editUrl: String!
+  deleteApi: String!
+  "First day that is not over, or the last day of a past event"
+  shownDate: String
+  isPast: Boolean!
+}
+
+type EventCalendarSettings {
+  urlKey: String!
+  title: String!
+  intro: String!
+  metaTitle: String!
+  metaDescription: String!
+  defaultLocation: String!
+  trialRecipient: String!
+}
+
+"""
+Someone who is not a member asks to come and try
+"""
+type TrialRequest {
+  uuid: String!
+  eventTitle: String!
+  date: String!
+  firstName: String!
+  lastName: String!
+  birthDate: String!
+  contactName: String!
+  email: String!
+  phone: String!
+  message: String
+  status: String!
+  createdAt: String!
+  decisionApi: String!
+}
+
+extend type Query {
+  "show: upcoming, past, draft or all"
+  calendarEventsAdmin(show: String): [CalendarEventAdmin!]!
+  calendarEventAdmin(uuid: String): CalendarEventAdmin
+  calendarEventTypes: [CalendarEventLabel!]!
+  calendarEventGroups: [CalendarEventLabel!]!
+  eventCalendarSettings: EventCalendarSettings!
+  trialRequests(status: String): [TrialRequest!]!
+  "The filter the page was opened with, for its tabs"
+  eventCalendarFilter(value: String!): String!
+}

@@ -1,0 +1,5 @@
+{
+  "methods": ["GET"],
+  "path": "/event-calendar/event/:uuid",
+  "name": "Event"
+}

@@ -1,0 +1,4 @@
+{
+  "methods": ["GET"],
+  "path": "/event-calendar/settings"
+}

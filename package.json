@@ -1,0 +1,16 @@
+{
+  "name": "evercamps-event-calendar",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "module",
+  "license": "GPL-3.0",
+  "description": "Event calendar for evercamps: events with their own search-friendly pages, a calendar subscription and trial requests.",
+  "scripts": {
+    "compile": "rimraf dist && swc src -d dist --config-file ../../../.swcrc --copy-files --strip-leading-paths",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test dist/"
+  },
+  "dependencies": {
+    "luxon": "^2.0.2"
+  }
+}

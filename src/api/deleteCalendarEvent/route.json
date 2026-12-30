@@ -1,0 +1,5 @@
+{
+  "methods": ["DELETE"],
+  "path": "/event-calendar/events/:uuid",
+  "access": "private"
+}

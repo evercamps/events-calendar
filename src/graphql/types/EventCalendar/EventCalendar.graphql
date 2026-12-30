@@ -1,0 +1,48 @@
+type EventCalendarMonth {
+  label: String!
+  events: [CalendarEvent!]!
+}
+
+type EventCalendarFilter {
+  label: String!
+  url: String!
+  active: Boolean!
+}
+
+"""
+The calendar in a visitor's own calendar app: everything, or one group
+"""
+type EventCalendarSubscription {
+  label: String!
+  appUrl: String!
+  googleUrl: String!
+}
+
+"""
+The storefront's list of upcoming events
+"""
+type EventCalendar {
+  title: String!
+  intro: String!
+  months: [EventCalendarMonth!]!
+  typeFilters: [EventCalendarFilter!]!
+  groupFilters: [EventCalendarFilter!]!
+  subscriptions: [EventCalendarSubscription!]!
+}
+
+"""
+An upcoming events widget: its settings and the events it shows
+"""
+type UpcomingEventsWidget {
+  title: String!
+  count: Int!
+  className: String!
+  events: [CalendarEvent!]!
+}
+
+extend type Query {
+  eventCalendar(type: String, group: String): EventCalendar!
+  "Address of the calendar page"
+  eventCalendarUrl: String!
+  upcomingEventsWidget(title: String, count: JSON, className: String): UpcomingEventsWidget!
+}

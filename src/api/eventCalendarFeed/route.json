@@ -1,0 +1,5 @@
+{
+  "methods": ["GET"],
+  "path": "/event-calendar/calendar.ics",
+  "access": "public"
+}

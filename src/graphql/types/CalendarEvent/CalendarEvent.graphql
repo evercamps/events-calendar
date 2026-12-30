@@ -1,0 +1,62 @@
+"""
+An event type, such as competition, or a group, such as U14
+"""
+type CalendarEventLabel {
+  uuid: String!
+  name: String!
+}
+
+"""
+A day of an event, in words for the storefront
+"""
+type CalendarEventDate {
+  "YYYY-MM-DD"
+  date: String!
+  label: String!
+  shortLabel: String!
+  "Empty for a whole day"
+  time: String
+  isReserve: Boolean!
+  "Only the groups this day is limited to"
+  groups: [CalendarEventLabel!]!
+}
+
+"""
+A published event on the calendar
+"""
+type CalendarEvent {
+  uuid: String!
+  title: String!
+  url: String!
+  type: CalendarEventLabel!
+  groups: [CalendarEventLabel!]!
+  location: String!
+  image: String
+  "Rows of the content editor"
+  description: JSON
+  linkUrl: String
+  linkText: String!
+  isPast: Boolean!
+  nextDate: CalendarEventDate
+  "Days that are not over; every day once the event is past"
+  dates: [CalendarEventDate!]!
+  "Days a visitor can ask to come and try"
+  trialDates: [CalendarEventDate!]!
+}
+
+"""
+What search engines and social media read about a calendar page
+"""
+type EventCalendarSeo {
+  title: String!
+  description: String!
+  canonicalUrl: String!
+  image: String
+  structuredData: String
+}
+
+extend type Query {
+  calendarEvent(uuid: String): CalendarEvent
+  "Of the event, or of the calendar when no uuid is given"
+  eventCalendarSeo(uuid: String): EventCalendarSeo
+}
